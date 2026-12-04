@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog - Tienda y Reseñas</title>
+  <title>Blog - Comisión FE JS - 2C 2026</title>
   <!-- fontawesome -->
   <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
   <!-- estilos -->
@@ -14,14 +14,14 @@
   <!-- HEADER -->
   <header class="header">
     <a href="../index.html">
-      <img src="../img/logo1.png" class="logo" alt="Logo Cara" width="40" height="40" />
+      <img src="../img/logo1.png" class="logo" alt="Logo" width="40" height="40" />
     </a>
     <div>
       <ul id="navbar" class="navbar">
         <li><a href="../index.html">Home</a></li>
         <li><a href="./tienda.html">Tienda</a></li>
         <li><a href="./blog.html" class="active">Blog</a></li>
-        <li><a href="#">Acerca de</a></li>
+        <li><a href="./acerca-de.html">Acerca de</a></li>
         <li><a href="./contacto.html">Contacto</a></li>
         <li>
           <a href="./carrito.html">
@@ -41,90 +41,153 @@
     </div>
   </header>
 
-  <main class="blog-section">
-    <div class="blog-header">
-      <h1>Blog y Reseñas</h1>
-      <p>Análisis rápidos, guías y recomendaciones antes de comprar.</p>
-    </div>
+  <main>
+    <!-- BLOG -->
+    <section class="blog-section">
+      <div class="blog-header">
+        <h1>Blog y Reseñas</h1>
+        <p>Análisis rápidos, guías y recomendaciones antes de comprar.</p>
+      </div>
 
-    <div class="blog-grid">
-      <!-- Artículo 1 -->
-      <article class="blog-card">
-        <img
-          src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=900&q=80"
-          alt="Unidad de almacenamiento SSD para PC"
-          class="blog-img"
-        />
-        <div class="blog-content">
-          <span class="blog-date">4 de diciembre de 2026</span>
-          <h2>El SSD recomendado, relación calidad-precio-gigas</h2>
-          <div class="blog-rating" aria-label="4.5 de 5 estrellas">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star-half-alt"></i>
-            <span>(4.5/5)</span>
+      <div class="blog-grid">
+        <!-- Artículo 1 -->
+        <article class="blog-card">
+          <img
+            src="../img/blog/ssd-guia.webp"
+            alt="Hombre trabajando con notebook en escritorio"
+            class="blog-img"
+          />
+          <div class="blog-content">
+            <span class="blog-date">4 de diciembre de 2026</span>
+            <h2>El SSD recomendado, relación calidad-precio-gigas</h2>
+            <div class="blog-rating" aria-label="4.5 de 5 estrellas">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+              <span>(4.5/5)</span>
+            </div>
+            <p class="blog-review">
+              Para trabajar y estudiar con fluidez, un SSD de 1 TB ofrece el mejor equilibrio entre costo por gigabyte, tiempos de carga y espacio para archivos y aplicaciones sin pagar de más.
+            </p>
           </div>
-          <p class="blog-review">
-            Para la mayoría de los usuarios, un SSD NVMe o SATA de 1 TB ofrece el mejor equilibrio entre costo por gigabyte, velocidad de carga del sistema y espacio suficiente para programas y juegos sin pagar de más por capacidades extremas.
-          </p>
-        </div>
-      </article>
+        </article>
 
-      <!-- Artículo 2 -->
-      <article class="blog-card">
-        <img
-          src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
-          alt="Reloj y accesorios de moda"
-          class="blog-img"
-        />
-        <div class="blog-content">
-          <span class="blog-date">28 de noviembre de 2026</span>
-          <h2>Mejores accesorios para looks 2027</h2>
-          <div class="blog-rating" aria-label="5 de 5 estrellas">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <span>(5.0/5)</span>
+        <!-- Artículo 2 -->
+        <article class="blog-card">
+          <img
+            src="../img/blog/accesorios-2027.jpg"
+            alt="Mujer sosteniendo bolsas de compras y celular"
+            class="blog-img"
+          />
+          <div class="blog-content">
+            <span class="blog-date">28 de noviembre de 2026</span>
+            <h2>Mejores accesorios para looks 2027</h2>
+            <div class="blog-rating" aria-label="5 de 5 estrellas">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <span>(5.0/5)</span>
+            </div>
+            <p class="blog-review">
+              Los accesorios versátiles y funcionales marcan la diferencia: bolsos prácticos, tonos armónicos y detalles simples elevan cualquier conjunto diario sin resignar comodidad.
+            </p>
           </div>
-          <p class="blog-review">
-            Los detalles funcionales ganan terreno: relojes de líneas limpias, bolsos compactos cruzados y piezas metálicas sobrias permiten elevar un conjunto básico en segundos manteniendo comodidad para el día a día.
-          </p>
-        </div>
-      </article>
+        </article>
 
-      <!-- Artículo 3 -->
-      <article class="blog-card">
-        <img
-          src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80"
-          alt="Monitor de escritorio en setup"
-          class="blog-img"
-        />
-        <div class="blog-content">
-          <span class="blog-date">20 de noviembre de 2026</span>
-          <h2>Por qué tener un monitor gaming</h2>
-          <div class="blog-rating" aria-label="4 de 5 estrellas">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="far fa-star"></i>
-            <span>(4.0/5)</span>
+        <!-- Artículo 3 -->
+        <article class="blog-card">
+          <img
+            src="../img/blog/monitor-gaming.jpeg"
+            alt="Compradoras observando vidriera con bolsas"
+            class="blog-img"
+          />
+          <div class="blog-content">
+            <span class="blog-date">20 de noviembre de 2026</span>
+            <h2>Por qué tener un monitor gaming</h2>
+            <div class="blog-rating" aria-label="4 de 5 estrellas">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="far fa-star"></i>
+              <span>(4.0/5)</span>
+            </div>
+            <p class="blog-review">
+              Una buena tasa de refresco y respuesta ágil no solo sirven para jugar: también hacen más cómoda la navegación, la lectura y el trabajo multitarea durante horas.
+            </p>
           </div>
-          <p class="blog-review">
-            Una mayor tasa de refresco y un menor tiempo de respuesta no solo benefician en juegos competitivos: el desplazamiento en ventanas, hojas de cálculo y navegación se siente mucho más fluido y descansado a la vista.
-          </p>
-        </div>
-      </article>
-    </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner section-m1">
+      <h4>Ofertas que no te podés perder</h4>
+      <h2>Hasta <span>99% OFF</span> - Electrónica, Moda y Más</h2>
+      <button onclick="window.location.href='./tienda.html'">Ver más</button>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter section-p1 section-m1">
+      <div class="newstext">
+        <h4>Suscribite al Newsletter</h4>
+        <p>Recibí novedades de nuestra tienda y <span>ofertas exclusivas</span></p>
+      </div>
+      <div class="form">
+        <input type="text" placeholder="Tu correo electrónico" />
+        <button>Suscribirme</button>
+      </div>
+    </section>
   </main>
 
-  <!-- FOOTER (mantené tu footer actual si ya lo ajustaste) -->
-  <footer>
-    <p>© 2026, Dasseville Juan Bautista | Talento Tech Front-End JS</p>
+  <!-- FOOTER -->
+  <footer class="section-p1">
+    <div class="col">
+      <h4>Contacto</h4>
+      <p><strong>Dirección:</strong> Av. Siempreviva 742, Springfield</p>
+      <p><strong>Teléfono:</strong> +54 11 8765 4321</p>
+      <p><strong>Horario:</strong> 8:00 - 22:00, Lunes a Domingo</p>
+      <div class="follow">
+        <h4>Seguinos</h4>
+        <div class="icon">
+          <i class="fab fa-facebook-f"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-pinterest-p"></i>
+          <i class="fab fa-youtube"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <h4>Mi Cuenta</h4>
+      <a href="#">Iniciar Sesión</a>
+      <a href="./carrito.html">Ver Carrito</a>
+      <a href="#">Mis Favoritos</a>
+      <a href="#">Seguimiento de Pedido</a>
+      <a href="./contacto.html">Ayuda</a>
+    </div>
+
+    <div class="col install">
+      <h4>Descargá la App</h4>
+      <p>Desde App Store o Google Play</p>
+      <div class="row">
+        <img src="../img/pay/app.jpg" alt="Descargar en App Store" />
+        <img src="../img/pay/play.jpg" alt="Descargar en Google Play" />
+      </div>
+      <p>Pasarelas de pago seguras</p>
+      <img src="../img/pay/pay.png" alt="Medios de pago" />
+    </div>
+
+    <div class="copyright">
+      <p>© 2026, Dasseville Juan Bautista | Talento Tech Front-End JS C2025 - Plantilla HTML CSS para Ecommerce</p>
+    </div>
   </footer>
+
+  <script src="../script/script.js"></script>
 </body>
 </html>
