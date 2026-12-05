@@ -125,12 +125,13 @@
     </div>
   </footer>
 
-  <script src="script/script.js"></script>
+
   <script src="script/catalogo.js"></script>
   <script>
     (function () {
+      const API_URL = "https://fakestoreapi.com/products";
       const contenedor = document.querySelector("#productos-sugeridos .productos-container");
-      if (!contenedor || typeof CATALOGO_PRODUCTOS === "undefined" || !Array.isArray(CATALOGO_PRODUCTOS)) return;
+      if (!contenedor) return;
 
       function mezclarAleatoriamente(array) {
         const copia = [...array];
@@ -141,25 +142,44 @@
         return copia;
       }
 
-      const productosAleatorios = mezclarAleatoriamente(CATALOGO_PRODUCTOS);
+      document.addEventListener("DOMContentLoaded", async () => {
+        try {
+          const response = await fetch(API_URL);
+          if (!response.ok) {
+            throw new Error(`Error HTTP! estado: ${response.status}`);
+          }
+          const productos = await response.json();
+          if (!Array.isArray(productos) || productos.length === 0) return;
 
-      contenedor.innerHTML = productosAleatorios
-        .map(
-          (prod) => `
-          <div class="producto" data-id="${prod.id}">
-            <img src="${typeof obtenerRutaImagen === "function" ? obtenerRutaImagen(prod.imagen, false) : prod.imagen}" alt="${prod.alt}">
-            <div class="producto-descripcion">
-              <span>${prod.categoria}</span>
-              <h5>${prod.nombre}</h5>
-              <h4>$${prod.precio}</h4>
-            </div>
-            <a href="#" class="carrito" data-id="${prod.id}" aria-label="Agregar ${prod.nombre} al carrito">
-              <i class="fal fa-shopping-cart"></i>
-            </a>
-          </div>
-        `
-        )
-        .join("");
+          const aleatorios = mezclarAleatoriamente(productos);
+
+          contenedor.innerHTML = aleatorios
+            .map((producto) => {
+              const displayTitle =
+                producto.title.length > 20
+                  ? `${producto.title.substring(0, 20)}...`
+                  : producto.title;
+
+              return `
+                <div class="producto" data-id="${producto.id}">
+                  <img src="${producto.image}" alt="${producto.title}">
+                  <div class="producto-descripcion">
+                    <span>${producto.category}</span>
+                    <h5>${displayTitle}</h5>
+                    <h4>$${Number(producto.price).toFixed(2)}</h4>
+                  </div>
+                  <a href="#" class="carrito" data-id="${producto.id}" aria-label="Agregar ${producto.title} al carrito">
+                    <i class="fal fa-shopping-cart"></i>
+                  </a>
+                </div>
+              `;
+            })
+            .join("");
+        } catch (error) {
+          console.error("Error al cargar el catálogo aleatorio:", error);
+          contenedor.innerHTML = "<p>No se pudieron cargar los productos en este momento.</p>";
+        }
+      });
     })();
   </script>
 </body>
