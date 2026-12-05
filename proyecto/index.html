@@ -211,6 +211,42 @@
     </footer>
 
     <script src="script/script.js"></script>
+    <script src="script/catalogo.js"></script>
+  <script>
+    (function () {
+      const contenedor = document.querySelector("#productos-sugeridos .productos-container");
+      if (!contenedor || !Array.isArray(CATALOGO_PRODUCTOS)) return;
+
+      function mezclarAleatoriamente(array) {
+        const copia = [...array];
+        for (let i = copia.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copia[i], copia[j]] = [copia[j], copia[i]];
+        }
+        return copia;
+      }
+
+      const productosAleatorios = mezclarAleatoriamente(CATALOGO_PRODUCTOS);
+
+      contenedor.innerHTML = productosAleatorios
+        .map(
+          (prod) => `
+          <div class="producto" data-id="${prod.id}">
+            <img src="${obtenerRutaImagen(prod.imagen, false)}" alt="${prod.alt}">
+            <div class="producto-descripcion">
+              <span>${prod.categoria}</span>
+              <h5>${prod.nombre}</h5>
+              <h4>$${prod.precio}</h4>
+            </div>
+            <a href="#" class="carrito" data-id="${prod.id}" aria-label="Agregar ${prod.nombre} al carrito">
+              <i class="fal fa-shopping-cart"></i>
+            </a>
+          </div>
+        `
+        )
+        .join("");
+    })();
+  </script>
 </body>
 
 </html>
