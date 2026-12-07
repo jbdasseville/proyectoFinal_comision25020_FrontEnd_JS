@@ -20,6 +20,9 @@ Sitio web de e-commerce desarrollado como proyecto final para la cursada de **Fr
 * `img/`: recursos gráficos, logotipos, medios de pago e imágenes de secciones como `img/blog/`.
 
 ## Correcciones y ajustes realizados
+* **Catálogo aleatorio limitado en la página principal (`index.html`):** Se ajustó el renderizado dinámico en `#productos-sugeridos .productos-container` para mostrar hasta **8 productos** aleatorios (`.slice(0, 8)`), conservando el catálogo completo en la vista de tienda (`pages/tienda.html`), y se eliminó la inclusión duplicada de `script/catalogo.js`.
+* **Menú desplegable responsive (`script/menu.js`):** Se incorporó la lógica de apertura y cierre del menú móvil (`#bar`, `#close` y `#navbar`) mediante eventos en el DOM y se vinculó en `index.html`.
+* **Enlace al repositorio y rutas del *navbar*:** Se actualizaron las rutas y enlaces de navegación entre páginas y el acceso externo a **Proyecto en GitHub** en las distintas vistas (`index.html`, `pages/tienda.html`, `pages/blog.html`, `pages/acerca-de.html`, `pages/carrito.html`).
 * **Navegación y rutas relativas en subpáginas (`pages/*.html`):** Se corrigieron los enlaces del `<header>` en las páginas internas (`carrito.html`, `contacto.html`, etc.) para apuntar correctamente a `../index.html` y `./<vista>.html` en lugar de rutas relativas rotas (`./index.html` o `pages/...`), asignando `class="active"` únicamente a la página activa.
 * **Enlace al repositorio y redes sociales:** Se incorporó en el *navbar* el acceso externo a **Proyecto en GitHub** y se envolvieron los íconos de redes sociales del *footer* en enlaces (`<a>`) con `target="_blank" rel="noopener noreferrer"` para abrir en una pestaña nueva.
 * **Separación de contenidos entre `blog.html` y `acerca-de.html`:** Se unificó el código correspondiente a la vista de **Blog y Reseñas** en `pages/blog.html` junto con su *slider* rotativo y controles.
